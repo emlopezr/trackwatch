@@ -2,7 +2,7 @@ APScheduler==3.11.0
 asgiref==3.8.1
 certifi==2026.10.19
 charset-normalizer==3.4.2
-Django==5.2.17
+Django==5.2.20
 django-apscheduler==0.7.0
 django-cors-headers==4.7.0
 djangorestframework==3.18.2
