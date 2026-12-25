@@ -14,6 +14,7 @@ class FollowArtistTests(SimpleTestCase):
 
   def test_follow_and_unfollow_use_the_library_and_accept_an_empty_body(self, request):
     request.return_value = Mock(status_code=200, content=b"")
+    request.return_value.json.side_effect = ValueError("empty body")
 
     follow_artist("access-token", "artist-id")
     self.assert_library_request(request, "PUT")

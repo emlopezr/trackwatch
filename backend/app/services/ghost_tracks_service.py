@@ -41,6 +41,9 @@ def scan_playlist_for_ghost_tracks(token, playlist_id, playlist_name, market):
             track = get_playlist_item_track(item)
             if not track or not isinstance(track, dict):
                 continue
+            # The remove endpoint takes tracks only, not episodes or local files.
+            if not (track.get("uri") or "").startswith("spotify:track:"):
+                continue
 
             scanned += 1
             is_playable = track.get("is_playable", True)
