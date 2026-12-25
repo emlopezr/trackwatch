@@ -14,3 +14,15 @@ class GhostTracksServiceSecurityTests(SimpleTestCase):
 
     self.assertEqual(result["error"], "Unable to scan playlist")
     self.assertNotIn("secret", result["error"])
+
+  @patch("app.services.ghost_tracks_service.get_playlist_tracks_with_market")
+  def test_scan_finds_ghost_tracks_in_the_item_field(self, get_tracks):
+    get_tracks.return_value = [
+      {"item": {"id": "1", "uri": "spotify:track:1", "name": "Gone", "is_playable": False}},
+      {"item": {"id": "2", "uri": "spotify:track:2", "name": "Here", "is_playable": True}},
+    ]
+
+    result = scan_playlist_for_ghost_tracks("token", "A" * 22, "Playlist", "CO")
+
+    self.assertIn("spotify:track:1", str(result))
+    self.assertNotIn("spotify:track:2", str(result))

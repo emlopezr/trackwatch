@@ -61,9 +61,9 @@ def follow_artist(access_token: str, artist_id: str) -> None:
     try:
         spotify_api_request(
             method="PUT",
-            endpoint="/me/following",
+            endpoint="/me/library",
             token=access_token,
-            params={"type": "artist", "ids": artist_id}
+            params={"uris": f"spotify:artist:{artist_id}"}
         )
     except CustomException:
         raise
@@ -81,9 +81,9 @@ def unfollow_artist(access_token: str, artist_id: str) -> None:
     try:
         spotify_api_request(
             method="DELETE",
-            endpoint="/me/following",
+            endpoint="/me/library",
             token=access_token,
-            params={"type": "artist", "ids": artist_id}
+            params={"uris": f"spotify:artist:{artist_id}"}
         )
     except CustomException:
         raise

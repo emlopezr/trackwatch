@@ -16,6 +16,7 @@ action_urlpatterns = [
   path(Endpoints.SPOTIFY_SEARCH, views.spotify_search, name='spotify_search'),
   path(Endpoints.SPOTIFY_ARTIST_DETAIL, views.spotify_artist_detail, name='spotify_artist_detail'),
   path(Endpoints.SPOTIFY_FOLLOWING, views.spotify_following, name='spotify_following'),
+  path(Endpoints.SPOTIFY_LIBRARY, views.spotify_library, name='spotify_library'),
   path(Endpoints.GENERATE_PLAYLIST, views.generate_artist_playlist, name='generate_artist_playlist'),
   path(Endpoints.UPDATE_RELEASES, views.update_new_releases, name='update_new_releases'),
 ]

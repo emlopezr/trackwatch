@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import logging
 import time
 from app.clients.spotify.spotify_playlist_api_client import (
+    get_playlist_item_track,
     get_user_playlists,
     get_playlist_tracks_with_market,
     remove_tracks_from_playlist
@@ -37,9 +38,7 @@ def scan_playlist_for_ghost_tracks(token, playlist_id, playlist_name, market):
         scanned = 0
 
         for item in tracks:
-            if not isinstance(item, dict):
-                continue
-            track = item.get("track")
+            track = get_playlist_item_track(item)
             if not track or not isinstance(track, dict):
                 continue
 
