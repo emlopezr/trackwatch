@@ -1,10 +1,10 @@
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 from unittest.mock import patch
 
 from app.exceptions import ErrorCode, SpotifyReauthorizationRequiredException
 from app.models import User
-from app.services.user_service import get_valid_access_token
+from app.services.user_service import authenticate_spotify_user, get_valid_access_token, sync_user_with_spotify
 
 
 class FakeUser:
@@ -81,3 +81,33 @@ class UserServiceTokenTests(SimpleTestCase):
     self.assertEqual(user.current_refresh_token, "new-refresh-token")
     self.assertIsNotNone(user.spotify_authorized_at)
     self.assertIsNone(user.spotify_reauth_notified_at)
+
+
+class SyncUserWithSpotifyTests(SimpleTestCase):
+  def sync(self, email):
+    user = User(id="spotify-user-id", email="user@example.com", name="User")
+    user.save = lambda *args, **kwargs: None
+    sync_user_with_spotify(user, {"id": "spotify-user-id", "email": email, "name": "User"})
+    return user.email
+
+  def test_keeps_the_stored_email_when_spotify_sends_none(self):
+    self.assertEqual(self.sync(None), "user@example.com")
+
+  def test_updates_the_email_when_spotify_sends_one(self):
+    self.assertEqual(self.sync("new@example.com"), "new@example.com")
+
+
+class NewUserWithoutEmailTests(TestCase):
+  @patch("app.services.user_service.get_followed_artists", return_value=[])
+  @patch("app.services.user_service.send_welcome_email")
+  @patch("app.services.user_service.create_playlist_for_user", return_value="playlist-id")
+  @patch("app.services.user_service.get_spotify_user")
+  def test_first_login_stores_a_placeholder_email(self, get_spotify_user, *_mocks):
+    get_spotify_user.return_value = {"id": "new-user", "email": None, "name": "New"}
+
+    authenticate_spotify_user("access-token", "refresh-token")
+
+    self.assertEqual(
+      User.objects.get(id="new-user").email,
+      "new-user@trackwatch.placeholder",
+    )

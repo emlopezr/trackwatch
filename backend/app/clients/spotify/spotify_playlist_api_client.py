@@ -78,7 +78,7 @@ def create_playlist(user, name, description, is_public):
   try:
     response = spotify_api_request(
       method="POST",
-      endpoint=f"/users/{user.id}/playlists",
+      endpoint="/me/playlists",
       token=user.current_access_token,
       json_data=body
     )
@@ -146,11 +146,17 @@ def collect_playlist_items(items, all_playlists):
         "name": playlist.get("name")
       })
 
+def get_playlist_item_track(item):
+  # Spotify renamed "track" to "item"; the old name is still sent to some apps.
+  if not isinstance(item, dict):
+    return None
+  return item.get("item") or item.get("track")
+
 def map_response_to_track_uris(response):
   items = response.get("items", [])
   uris = []
   for item in items:
-    track = item.get("track") if isinstance(item, dict) else None
+    track = get_playlist_item_track(item)
     if track and track.get("uri"):
       uris.append(track["uri"])
   return uris
@@ -218,7 +224,7 @@ def get_playlist_tracks_with_market(token, playlist_id, market):
 
 def remove_tracks_from_playlist(token, playlist_id, track_uris):
   body = {
-    "tracks": [{"uri": uri} for uri in track_uris]
+    "items": [{"uri": uri} for uri in track_uris]
   }
 
   try:

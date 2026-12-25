@@ -29,11 +29,11 @@ def get_spotify_user(access_token: str):
 def map_to_spotify_user_dto(response: dict):
   images_json = response.get("images", [])
   user_id = response.get("id")
-  email = response.get("email") or f"{user_id}@trackwatch.placeholder"
 
   return {
     "id": user_id,
-    "email": email,
+    # Spotify sends no email to apps in Development Mode.
+    "email": response.get("email"),
     "name": response.get("display_name"),
     "image_url": images_json[0]["url"] if images_json else "",
     "blocked_explicit_content": False

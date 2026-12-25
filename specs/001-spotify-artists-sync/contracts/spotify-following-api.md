@@ -78,7 +78,7 @@ Authorization: Bearer BQD...xyz
 
 ---
 
-### PUT /me/following
+### PUT /me/library
 
 **Description**: Add the current user as a follower of one or more artists.
 
@@ -87,16 +87,15 @@ Authorization: Bearer BQD...xyz
 **Query Parameters**:
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `type` | string | Yes | Must be `artist` |
-| `ids` | string | Yes | Comma-separated artist IDs (max 50) |
+| `uris` | string | Yes | Comma-separated Spotify URIs, `spotify:artist:{id}` (max 40) |
 
 **Request Example**:
 ```http
-PUT /me/following?type=artist&ids=0oSGxfWSnnOXhD2fKuz2Gy
+PUT /me/library?uris=spotify:artist:0oSGxfWSnnOXhD2fKuz2Gy
 Authorization: Bearer BQD...xyz
 ```
 
-**Response 204 No Content**: Success, no response body.
+**Response 200 OK**: Success, empty response body.
 
 **Response 401 Unauthorized**:
 ```json
@@ -110,7 +109,7 @@ Authorization: Bearer BQD...xyz
 
 ---
 
-### DELETE /me/following
+### DELETE /me/library
 
 **Description**: Remove the current user as a follower of one or more artists.
 
@@ -119,16 +118,15 @@ Authorization: Bearer BQD...xyz
 **Query Parameters**:
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `type` | string | Yes | Must be `artist` |
-| `ids` | string | Yes | Comma-separated artist IDs (max 50) |
+| `uris` | string | Yes | Comma-separated Spotify URIs, `spotify:artist:{id}` (max 40) |
 
 **Request Example**:
 ```http
-DELETE /me/following?type=artist&ids=0oSGxfWSnnOXhD2fKuz2Gy
+DELETE /me/library?uris=spotify:artist:0oSGxfWSnnOXhD2fKuz2Gy
 Authorization: Bearer BQD...xyz
 ```
 
-**Response 204 No Content**: Success, no response body.
+**Response 200 OK**: Success, empty response body.
 
 **Response 401 Unauthorized**:
 ```json

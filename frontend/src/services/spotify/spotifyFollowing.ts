@@ -49,12 +49,9 @@ export const getFollowedArtists = async (
 export const followArtistOnSpotify = async (
     artistId: string
 ): Promise<void> => {
-    const params = new URLSearchParams({
-        type: "artist",
-        ids: artistId,
-    });
+    const params = new URLSearchParams({ uris: `spotify:artist:${artistId}` });
 
-    const response = await apiFetch(`/spotify/me/following?${params.toString()}`, {
+    const response = await apiFetch(`/spotify/me/library?${params.toString()}`, {
         method: "PUT",
     });
 
@@ -70,12 +67,9 @@ export const followArtistOnSpotify = async (
 export const unfollowArtistOnSpotify = async (
     artistId: string
 ): Promise<void> => {
-    const params = new URLSearchParams({
-        type: "artist",
-        ids: artistId,
-    });
+    const params = new URLSearchParams({ uris: `spotify:artist:${artistId}` });
 
-    const response = await apiFetch(`/spotify/me/following?${params.toString()}`, {
+    const response = await apiFetch(`/spotify/me/library?${params.toString()}`, {
         method: "DELETE",
     });
 
