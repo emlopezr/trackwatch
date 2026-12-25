@@ -2,8 +2,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from django.test import RequestFactory, SimpleTestCase
-
-from app.views.spotify_proxy_view import spotify_library
+from django.urls import resolve
 
 
 class SpotifyLibraryViewTests(SimpleTestCase):
@@ -14,7 +13,7 @@ class SpotifyLibraryViewTests(SimpleTestCase):
     spotify_request.return_value = Mock(status_code=200, content=b"", headers={})
     request = RequestFactory().put("/spotify/me/library?uris=spotify:artist:1&other=2")
 
-    response = spotify_library(request)
+    response = resolve(request.path).func(request)
 
     self.assertEqual(response.status_code, 200)
     spotify_request.assert_called_once_with(
