@@ -16,6 +16,7 @@ class Endpoints:
   SPOTIFY_SEARCH = "spotify/search"
   SPOTIFY_ARTIST_DETAIL = "spotify/artists/<artist_id>"
   SPOTIFY_FOLLOWING = "spotify/me/following"
+  SPOTIFY_LIBRARY = "spotify/me/library"
   GENERATE_PLAYLIST = "actions/generate"
   UPDATE_RELEASES = "actions/releases"
   FOLLOW_ARTIST = "artists/follow"

@@ -38,6 +38,11 @@ def spotify_artist_detail(request, artist_id):
   return _proxy_request(request, f"/artists/{artist_id}", allowed_params=set())
 
 
-@require_http_methods(["GET", "PUT", "DELETE"])
+@require_GET
 def spotify_following(request):
-  return _proxy_request(request, "/me/following", allowed_params={"type", "ids", "after", "limit"})
+  return _proxy_request(request, "/me/following", allowed_params={"type", "after", "limit"})
+
+
+@require_http_methods(["PUT", "DELETE"])
+def spotify_library(request):
+  return _proxy_request(request, "/me/library", allowed_params={"uris"})

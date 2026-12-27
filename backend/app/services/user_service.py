@@ -13,6 +13,9 @@ def get_all_users():
   users = list(User.objects.filter(updates_enabled=True).exclude(current_refresh_token=""))
   return [user for user in users if not user.is_staff]
 
+def placeholder_email(user_id: str):
+  return f"{user_id}@trackwatch.placeholder"
+
 def register_user(access_token: str, refresh_token: str):
   spotify_user = get_spotify_user(access_token)
 
@@ -21,7 +24,7 @@ def register_user(access_token: str, refresh_token: str):
 
   user = User(
     id=spotify_user['id'],
-    email=spotify_user['email'],
+    email=spotify_user['email'] or placeholder_email(spotify_user['id']),
     name=spotify_user.get('display_name') or spotify_user.get('name', ''),
     image_url=spotify_user.get('image_url', ''),
     current_access_token=access_token,
@@ -50,7 +53,7 @@ def authenticate_spotify_user(access_token: str, refresh_token: str):
   except User.DoesNotExist:
     user = User(
       id=spotify_user['id'],
-      email=spotify_user['email'],
+      email=spotify_user['email'] or placeholder_email(spotify_user['id']),
       name=spotify_user.get('display_name') or spotify_user.get('name', ''),
       image_url=spotify_user.get('image_url', ''),
       current_access_token=access_token,
@@ -127,7 +130,7 @@ def user_response_dict(user, access_token: str = None):
   }
 
 def sync_user_with_spotify(user, spotify_user):
-  user.email = spotify_user['email']
+  user.email = spotify_user['email'] or user.email
   user.name = spotify_user.get('name') or user.name
   user.image_url = spotify_user.get('image_url', '')
   user.save(update_fields=["email", "name", "image_url"])
