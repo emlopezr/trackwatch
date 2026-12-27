@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useUser } from '../../context/useUser';
 import { useSessionManager } from '../../hooks/useSessionManager';
 import { logoutTrackWatchUser } from '../../services/trackwatch/trackwatchUsers';
@@ -25,8 +25,6 @@ const MainRoute = () => {
   const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth > 768); // Open by default on desktop
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
-  const userMenuRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const handleResize = () => {
       const mobile = window.innerWidth <= 768;
@@ -36,18 +34,6 @@ const MainRoute = () => {
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Close user menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
-        setShowUserMenu(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => { document.removeEventListener('mousedown', handleClickOutside); };
   }, []);
 
   const handleLogout = async () => {

@@ -78,16 +78,12 @@ const UserMenu = ({ showUserMenu, setShowUserMenu, handleLogout }: UserMenuProps
               return;
             }
 
-            try {
-              const result = await togglePlaylistUpdates(userData.id, enabled);
-              setUserData({
-                ...userData,
-                settings: { ...userData.settings, updatesEnabled: result },
-              });
-            } catch (error) {
-              console.error('Error updating playlist updates setting', error);
-              throw error;
-            }
+            // A failure reaches Modal, which keeps the settings open
+            const result = await togglePlaylistUpdates(userData.id, enabled);
+            setUserData({
+              ...userData,
+              settings: { ...userData.settings, updatesEnabled: result },
+            });
           }}
         />
       )}

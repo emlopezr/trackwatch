@@ -3,12 +3,6 @@
   width: 100%;
 }
 
-.artist-list__title {
-  font-size: 1.5rem;
-  margin: 0;
-  margin-bottom: 0.5rem;
-}
-
 .artist-list__list {
   list-style: none;
   padding: 0;
@@ -37,8 +31,3 @@
   margin: 2rem 0;
   padding: 2rem;
 }
-
-.artist-list__loading {
-  text-align: center;
-  font-size: 1rem;
-} 

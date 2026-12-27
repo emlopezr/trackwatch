@@ -6,7 +6,7 @@ FROM node:22-alpine AS frontend-builder
 WORKDIR /app
 
 # Copy package files first for better caching
-COPY frontend/package.json frontend/pnpm-lock.yaml* frontend/pnpm-workspace.yaml frontend/package-lock.json* ./
+COPY frontend/package.json frontend/pnpm-lock.yaml* frontend/pnpm-workspace.yaml ./
 
 # Install pnpm and dependencies
 RUN corepack enable && corepack prepare pnpm@11.11.0 --activate

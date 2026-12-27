@@ -102,7 +102,7 @@
   position: relative;
 }
 
-.generator-page__artist-spotify-badge {
+.generator-page__spotify-badge {
   position: absolute;
   bottom: 0.5rem;
   right: 0.5rem;
@@ -115,7 +115,7 @@
   align-items: center;
 }
 
-.generator-page__artist-spotify-badge img {
+.generator-page__spotify-badge img {
   width: 16px;
   height: 16px;
 }
@@ -183,10 +183,6 @@
   font-weight: bold;
   transition: all 0.2s;
   cursor: pointer;
-  -webkit-transition: all 0.2s;
-  -moz-transition: all 0.2s;
-  -ms-transition: all 0.2s;
-  -o-transition: all 0.2s;
   border: none;
 }
 
@@ -206,53 +202,6 @@
 
 .generator-page__button--generate:hover {
   background-color: color-mix(in srgb, var(--primary) 70%, black);
-}
-
-/* Loading overlay - covers entire screen like GhostTracksPage */
-.generator-page__loading-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--overlay);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-  gap: 1rem;
-  backdrop-filter: blur(5px);
-}
-
-.generator-page__loading-message {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--white);
-}
-
-.generator-page__loading-submessage {
-  font-size: 0.9rem;
-  color: color-mix(in srgb, var(--white) 70%, transparent);
-}
-
-.generator-page__search-spotify-link {
-  position: absolute;
-  bottom: -4px;
-  right: -4px;
-  width: 20px;
-  height: 20px;
-  background-color: var(--white);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-}
-
-.generator-page__search-spotify-link img {
-  width: 12px;
-  height: 12px;
 }
 
 /* Modal content styles */
@@ -286,22 +235,4 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.generator-page__modal-spotify-badge {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.5rem;
-  width: 28px;
-  height: 28px;
-  background-color: rgba(0, 0, 0, 0.6);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.generator-page__modal-spotify-badge img {
-  width: 16px;
-  height: 16px;
 }

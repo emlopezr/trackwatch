@@ -18,24 +18,14 @@ const Artist = ({ data, isFollowed, onFollow, onUnfollow }: ArtistProps) => {
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const handleFollow = async () => {
+  const handleClick = async () => {
     setIsLoading(true);
     try {
-      await onFollow();
+      await (isFollowed ? onUnfollow() : onFollow());
     } finally {
       setIsLoading(false);
     }
   };
-
-  const handleUnfollow = async () => {
-    setIsLoading(true);
-    try {
-      await onUnfollow();
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
 
   return (
     <div className="artist">
@@ -59,37 +49,23 @@ const Artist = ({ data, isFollowed, onFollow, onUnfollow }: ArtistProps) => {
         </div>
       </div>
 
-      {isFollowed && (
-        <button
-          onClick={handleUnfollow}
-          className="artist__button artist__button--unfollow"
-          disabled={isLoading}
-        >
-          {isLoading ? (
-            <div className="artist__button-spinner">
-              <Spinner />
-            </div>
-          ) : (
-            <img src={unlike} alt="Unfollow" className="artist__icon icon-white" />
-          )}
-        </button>
-      )}
-
-      {!isFollowed && (
-        <button
-          onClick={handleFollow}
-          className="artist__button artist__button--follow"
-          disabled={isLoading}
-        >
-          {isLoading ? (
-            <div className="artist__button-spinner">
-              <Spinner />
-            </div>
-          ) : (
-            <img src={like} alt="Follow" className="artist__icon icon-white" />
-          )}
-        </button>
-      )}
+      <button
+        onClick={handleClick}
+        className={`artist__button artist__button--${isFollowed ? 'unfollow' : 'follow'}`}
+        disabled={isLoading}
+      >
+        {isLoading ? (
+          <div className="artist__button-spinner">
+            <Spinner />
+          </div>
+        ) : (
+          <img
+            src={isFollowed ? unlike : like}
+            alt={isFollowed ? 'Unfollow' : 'Follow'}
+            className="artist__icon icon-white"
+          />
+        )}
+      </button>
     </div>
   );
 };

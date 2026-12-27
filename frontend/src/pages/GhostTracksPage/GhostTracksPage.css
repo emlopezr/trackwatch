@@ -75,34 +75,6 @@
   cursor: not-allowed;
 }
 
-/* T023, T035: Loading overlay */
-.ghost-tracks-page__loading-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--overlay);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  gap: 1rem;
-  backdrop-filter: blur(5px);
-}
-
-.ghost-tracks-page__loading-message {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--white);
-}
-
-.ghost-tracks-page__loading-submessage {
-  font-size: 0.9rem;
-  color: color-mix(in srgb, var(--white) 70%, transparent);
-}
-
 /* Results phase */
 .ghost-tracks-page__results-phase {
   position: relative;

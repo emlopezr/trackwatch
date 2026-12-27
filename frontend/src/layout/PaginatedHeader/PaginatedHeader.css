@@ -46,10 +46,6 @@
     border-radius: 0.5rem;
     background-color: var(--primary);
     transition: background-color 0.2s ease;
-    -webkit-border-radius: 0.5rem;
-    -moz-border-radius: 0.5rem;
-    -ms-border-radius: 0.5rem;
-    -o-border-radius: 0.5rem;
 }
 
 .pagination-inline button:hover {

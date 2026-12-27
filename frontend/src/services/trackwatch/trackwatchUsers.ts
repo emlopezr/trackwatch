@@ -16,12 +16,7 @@ export const exchangeSpotifyCode = async (
         });
 
         if (!response.ok) {
-            const error = await response.json();
-            throw new Error(
-                error.error_description ||
-                error.code ||
-                "Failed to exchange Spotify code"
-            );
+            throw new Error(`Failed to exchange Spotify code: ${response.status}`);
         }
 
         const data = await response.json();

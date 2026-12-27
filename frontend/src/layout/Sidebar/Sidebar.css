@@ -62,10 +62,6 @@
   height: 1.25rem;
 }
 
-.burger-menu {
-  display: none;
-}
-
 .menu-icon {
   width: 2rem;
   height: 2rem;
@@ -91,25 +87,10 @@
   }
 }
 
-.sidebar__close-btn {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  display: none;
-}
-
 .sidebar__mobile-close {
   position: absolute;
   top: 2rem;
   left: 1.5rem;
-  display: none;
-}
-
-.sidebar__link:last-of-type {
-  position: relative;
-}
-
-.sidebar__link:last-of-type::after {
   display: none;
 }
 
@@ -136,12 +117,10 @@
   border-radius: 0.5rem;
   transition: all 0.3s ease;
   background-color: var(--primary);
-  border-radius: 0.5rem;
   padding: 0.75rem;
   font-weight: 600;
   text-align: center;
   margin-top: 2rem;
-  padding-top: 0.75rem;
 }
 
 .kofi-button {
@@ -151,13 +130,6 @@
   gap: 0.75rem;
   width: 100%;
   transition: all 0.3s ease;
-}
-
-.kofi-text {
-  display: inline-block;
-  color: white;
-  width: 100%;
-  text-align: center;
 }
 
 .kofi-link:hover {
@@ -192,21 +164,5 @@
   
   .sidebar-visible .sidebar__mobile-close {
       display: block;
-  }
-  
-  /* Burger menu when open */
-  .burger-menu.open span:nth-child(1),
-  .burger-menu.open span:nth-child(2),
-  .burger-menu.open span:nth-child(3) {
-      display: none;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-      opacity: 0;
-  }
-  to {
-      opacity: 1;
   }
 }

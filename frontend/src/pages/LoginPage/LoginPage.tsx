@@ -1,4 +1,4 @@
-import { getSpotifyAuthUrl } from '../../services/spotify/spotifyAuth';
+import { getSpotifyLoginUrl } from '../../services/api';
 import trackWatchlogo from '../../assets/svg/logo.svg';
 import spotifyLogo from '../../assets/svg/spotify.svg';
 import './LoginPage.css';
@@ -17,7 +17,7 @@ const LoginPage = () => {
         <p className="login-page__description">
           Sign in to your TrackWatch instance
         </p>
-        <a href={getSpotifyAuthUrl()} className="login-page__button">
+        <a href={getSpotifyLoginUrl()} className="login-page__button">
           <img src={spotifyLogo} alt="Spotify Logo" className="login-page__button-logo" />
           Login with Spotify
         </a>

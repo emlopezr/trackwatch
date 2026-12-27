@@ -21,7 +21,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
   return (
     <>
       <div className={`sidebar ${!sidebarOpen ? 'sidebar-hidden' : 'sidebar-visible'}`}>
-        {/* Desktop Burger Menu */}
         <img
           src={menuIcon}
           alt="Toggle menu"
@@ -29,7 +28,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
           onClick={toggleSidebar}
         />
 
-        {/* Mobile Close Button */}
         <img
           src={closeIcon}
           alt="Close menu"
@@ -38,7 +36,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
         />
 
         <nav className="sidebar__nav">
-          {/* Home Link */}
           <a
             href="#home"
             className={`sidebar__link ${activePage === 'home' ? 'active' : ''}`}
@@ -55,7 +52,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
             Home
           </a>
 
-          {/* Generator Link */}
           <a
             href="#generator"
             className={`sidebar__link ${activePage === 'generator' ? 'active' : ''}`}
@@ -72,7 +68,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
             Playlist Generator
           </a>
 
-          {/* Ghost Tracks Cleaner Link */}
           <a
             href="#ghost-tracks"
             className={`sidebar__link ${activePage === 'ghost-tracks' ? 'active' : ''}`}
@@ -89,7 +84,6 @@ const Sidebar = ({ activePage, sidebarOpen, isMobile, toggleSidebar, handlePageC
             Ghost Tracks Cleaner
           </a>
 
-          {/* Ko-fi Link */}
           <a
             href="https://ko-fi.com/emlopezr"
             target="_blank"
