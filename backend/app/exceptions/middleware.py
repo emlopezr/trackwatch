@@ -28,7 +28,6 @@ class GlobalExceptionMiddleware(MiddlewareMixin):
     elif isinstance(exception, UnauthorizedException): status = 401
     elif isinstance(exception, ForbiddenException): status = 403
     elif isinstance(exception, NotFoundException): status = 404
-    elif isinstance(exception, InternalServerErrorException): status = 500
     elif isinstance(exception, CustomException): status = 500
     else:
       status = 500

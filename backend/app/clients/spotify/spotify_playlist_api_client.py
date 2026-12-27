@@ -99,7 +99,6 @@ def check_playlist_exists(user):
   user_playlist_id = user.playlist_id
   offset = 0
   limit = 50
-  all_playlists = []
   try:
     while True:
       response = spotify_api_request(
@@ -109,7 +108,6 @@ def check_playlist_exists(user):
         params={"limit": limit, "offset": offset}
       )
       items = response.get("items", [])
-      collect_playlist_items(items, all_playlists)
       playlist_ids = [pl["id"] for pl in items if isinstance(pl, dict)]
       if user_playlist_id in playlist_ids:
         return True
@@ -124,27 +122,13 @@ def check_playlist_exists(user):
     raise InternalServerErrorException(ErrorCode.UNHANDLED_EXCEPTION, str(e))
 
 def update_playlist_cover(user, playlist_id, image_base64):
-  try:
-    spotify_api_request(
-      method="PUT",
-      endpoint=f"/playlists/{playlist_id}/images",
-      token=user.current_access_token,
-      data=image_base64,
-      headers={"Content-Type": "image/jpeg"}
-    )
-  except CustomException:
-    raise
-  except Exception as e:
-    print(f"Error updating playlist cover: {e}")
-    # raise InternalServerErrorException(ErrorCode.UNHANDLED_EXCEPTION, str(e))
-
-def collect_playlist_items(items, all_playlists):
-  for playlist in items:
-    if isinstance(playlist, dict):
-      all_playlists.append({
-        "id": playlist.get("id"),
-        "name": playlist.get("name")
-      })
+  spotify_api_request(
+    method="PUT",
+    endpoint=f"/playlists/{playlist_id}/images",
+    token=user.current_access_token,
+    data=image_base64,
+    headers={"Content-Type": "image/jpeg"}
+  )
 
 def get_playlist_item_track(item):
   # Spotify renamed "track" to "item"; the old name is still sent to some apps.

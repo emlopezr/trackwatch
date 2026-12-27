@@ -50,7 +50,6 @@ SPOTIFY_CLIENT_ID=xxx
 SPOTIFY_CLIENT_SECRET=xxx
 
 RESEND_API_KEY=xxx
-ADMIN_EMAIL=lopezrodemmanuel@gmail.com
 EMAIL_DOMAIN=emlopezr.com
 
 DEBUG=False
@@ -159,7 +158,6 @@ SPOTIFY_CLIENT_ID=xxx
 SPOTIFY_CLIENT_SECRET=xxx
 
 RESEND_API_KEY=xxx
-ADMIN_EMAIL=lopezrodemmanuel@gmail.com
 EMAIL_DOMAIN=emlopezr.com
 
 SCHEDULER_HOURS=1,7,13,19

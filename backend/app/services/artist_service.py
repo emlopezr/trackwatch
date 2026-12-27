@@ -3,14 +3,6 @@ from .user_service import find_user_by_id
 from app.clients.spotify import get_followed_artists, follow_artist as spotify_follow_artist, unfollow_artist as spotify_unfollow_artist
 
 
-def get_user_followed_artists(access_token: str):
-  """
-  Get all artists the user follows on Spotify.
-  Returns a list of Artist objects.
-  """
-  return get_followed_artists(access_token)
-
-
 def follow_artist(user_id: str, artist, access_token: str):
   user = find_user_by_id(user_id)
   if user is None:

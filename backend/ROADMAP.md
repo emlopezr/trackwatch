@@ -120,7 +120,7 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
 
 - [ ] **25.1** Use `requests.Session` for Spotify API calls (stop creating new TCP connections per request)
   **Files:** `app/clients/spotify/spotify_api_client.py:10-18, 20-51`
-  **Problem:** `get_spotify_api_session()` and `get_spotify_auth_session()` are defined but never used. `spotify_api_request` uses `requests.request()` directly, creating a new TCP socket + TLS handshake for every call. In the scheduler flow: 20 artists × 3 pages = 60 calls → ~6 seconds wasted on TLS handshakes alone per user.
+  **Problem:** `spotify_api_request` uses `requests.request()` directly, creating a new TCP socket + TLS handshake for every call. In the scheduler flow: 20 artists × 3 pages = 60 calls → ~6 seconds wasted on TLS handshakes alone per user.
   **Fix:** Use a module-level `requests.Session` (or pass per-thread sessions for thread safety):
   ```python
   _api_session = requests.Session()
@@ -131,7 +131,6 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
           _api_session.headers["Authorization"] = f"Bearer {token}"
       response = _api_session.request(method, url, ...)
   ```
-  Remove the unused `get_spotify_api_session` and `get_spotify_auth_session` functions.
 
 - [ ] **2.6 / 23.1** Fix O(n²) in `select_track` with linear list search
   **Files:** `app/services/track_service.py:144-158`
@@ -482,7 +481,7 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
   **Files:** `app/services/user_service.py:62-93`
   **Fix:** Especially useful if views migrate to DRF.
 
-- [ ] **3.3** Delete duplicate scheduler management command
+- [x] **3.3** Delete duplicate scheduler management command
   **Files:** `app/management/commands/runapscheduler.py`
   **Fix:** Remove `runapscheduler.py`; keep `run_scheduler.py`.
 
@@ -566,23 +565,23 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
 
 ### Clean Code
 
-- [ ] **34.2** Remove `save_user` wrapper
+- [x] **34.2** Remove `save_user` wrapper
   **Files:** `app/models/user.py:35-37`
   **Fix:** Replace all `user.save_user()` calls with `user.save()`.
 
-- [ ] **34.3** Remove `get_user_with_valid_token` one-line wrapper
+- [x] **34.3** Remove `get_user_with_valid_token` one-line wrapper
   **Files:** `app/services/search_followed_releases_use_case.py:61-62`
   **Fix:** Call `get_valid_access_token(user)` directly.
 
-- [ ] **34.4** Remove `get_user_followed_artists` one-line wrapper
+- [x] **34.4** Remove `get_user_followed_artists` one-line wrapper
   **Files:** `app/services/artist_service.py:6-11`
   **Fix:** Call `get_followed_artists(access_token)` directly if this function adds no value.
 
-- [ ] **34.5** Remove unused `collect_playlist_items` and `all_playlists` accumulator
+- [x] **34.5** Remove unused `collect_playlist_items` and `all_playlists` accumulator
   **Files:** `app/clients/spotify/spotify_playlist_api_client.py:90-114,129-135`
   **Fix:** `check_playlist_exists` calls `collect_playlist_items` to build `all_playlists`, but never reads the list. Remove both.
 
-- [ ] **31.2** Unify `send_email` and `send_admin_email`
+- [x] **31.2** Unify `send_email` and `send_admin_email`
   **Files:** `app/clients/email/resend_client.py:9-24`
   **Fix:** Single function with `raise_on_error` parameter.
 
@@ -610,11 +609,11 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
   **Files:** `app/constants.py:47` (`DEFAULT_PRIVACY`), `app/models/user.py:21` (`setting_blocked_explicit_content`)
   **Fix:** `IS_PUBLIC_BY_DEFAULT`, `blocks_explicit_content`.
 
-- [ ] **37.1** Remove unused `create_from_spotify_dto` method
+- [x] **37.1** Remove unused `create_from_spotify_dto` method
   **Files:** `app/models/managers/user_manager.py:28-39`
   **Fix:** Never called. Delete it or use it in `register_user`.
 
-- [ ] **37.2** Remove or fix `UserRecentlyAddedTrack.is_equal_to_track`
+- [x] **37.2** Remove or fix `UserRecentlyAddedTrack.is_equal_to_track`
   **Files:** `app/models/user_recently_added_track.py:16-18`
   **Fix:** Expects a `dict` but is never called with one. Verify usage and remove if dead code.
 
@@ -624,8 +623,8 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
 
 - [ ] **5.1** Fix typo in `entrypoint.sh:43` — remove trailing `gca`
 - [ ] **5.2** Migrate `unique_together` to `UniqueConstraint` in `UserRecentlyAddedTrack.Meta`
-- [ ] **5.5** Remove unused import `from django.db import models` in `user_manager.py:1`
-- [ ] **2.4** Remove redundant `updates_enabled` check in `update_new_releases_for_all_users` loop
+- [x] **5.5** Remove unused import `from django.db import models` in `user_manager.py:1`
+- [x] **2.4** Remove redundant `updates_enabled` check in `update_new_releases_for_all_users` loop
 - [ ] **13** Consider API versioning (`/api/v1/...`) — may not be needed if frontend deploys with backend
 - [ ] **14** Consider adding DRF throttling for rate limiting (requires migrating views to DRF first)
 

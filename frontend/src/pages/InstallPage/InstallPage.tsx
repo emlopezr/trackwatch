@@ -205,7 +205,6 @@ const InstallPage = () => {
   -e SPOTIFY_CLIENT_SECRET=your-client-secret \\
   -e SECRET_KEY=your-secret-key \\
   -e RESEND_API_KEY=re_your-resend-key \\
-  -e ADMIN_EMAIL=you@yourdomain.com \\
   -e EMAIL_DOMAIN=yourdomain.com \\
   -e SCHEDULER_HOURS=8,16,22 \\
   -v trackwatch_data:/var/lib/postgresql/data \\
@@ -267,7 +266,6 @@ SPOTIFY_CLIENT_SECRET=your-client-secret
 
 # Optional
 # RESEND_API_KEY=re_your-resend-key
-# ADMIN_EMAIL=you@yourdomain.com
 # EMAIL_DOMAIN=yourdomain.com
 # VITE_HIDE_PUBLIC_LOGIN=true
 # BACKEND_PROXY_PASS=https://trackwatch-api.emlopezr.com
