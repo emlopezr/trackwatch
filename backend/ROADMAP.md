@@ -357,7 +357,7 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
   **Fix:** Either propagate the error, or include a warning field: `{"followed_artists": [], "warnings": ["Could not fetch followed artists"]}`.
 
 - [ ] **17.1** Log (don't silence) playlist cover update errors
-  **Files:** `app/clients/spotify/spotify_playlist_api_client.py:116-127`
+  **Files:** `app/services/playlist_service.py:45-52`
   **Problem:** `update_playlist_cover` catches all exceptions and prints them. The caller never knows it failed.
   **Fix:** Use `logging.warning()` instead of `print`. Document why it's acceptable to silence this error (if it is).
 
@@ -421,16 +421,13 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
   **Problem:** `update_tokens` calls `self.save()` internally. Callers don't expect a field setter to persist to DB, causing the double-save bug in `toggle_playlist_updates`.
   **Fix:** Remove `.save()` from `update_tokens`. Let callers call `.save()` explicitly when ready.
 
-- [ ] **32.2** Rename misleading functions
+- [ ] **32.2** Rename misleading function
   **Files:** Various
-  **Problem:** Several function names don't match what they do:
+  **Problem:** This function name doesn't match what it does:
   | Function | Returns | Better Name |
   |----------|---------|-------------|
-  | `save_user` | `self` after `.save()` | Remove; use `.save()` directly |
   | `get_valid_access_token` | `User` object | `refresh_user_token` |
-  | `get_user_with_valid_token` | Wrapper calling above | Remove; call directly |
-  | `find_equal_track_in_list` | `Track` or `None` (typed as `-> bool`) | Fix type hint to `-> Optional[Track]` |
-  **Fix:** Rename or remove as specified.
+  **Fix:** Rename as specified.
 
 - [ ] **31.3** Extract shared email template layout
   **Files:** `app/utils/email_helper.py:40-213`
@@ -546,8 +543,8 @@ Items are **deduplicated** across reviews. When the same issue was found by mult
   **Fix:** Use a `@dataclass(frozen=True)` with `.code` and `.message` fields instead of tuple indexing (`error_code[0]`, `error_code[1]`).
 
 - [ ] **17.2** Log email send failures properly
-  **Files:** `app/clients/email/resend_client.py:9-15`
-  **Fix:** Replace `print(f"Failed to send admin email: ...")` with `logging.error(...)` including full traceback.
+  **Files:** `app/clients/email/resend_client.py:13-22`
+  **Fix:** Replace `print(f"Failed to send email: ...")` with `logging.error(...)` including full traceback.
 
 - [ ] **17.3** Fix return type hint on `encode_image_to_base64`
   **Files:** `app/utils/image_helper.py:4`
