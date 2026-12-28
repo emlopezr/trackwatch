@@ -62,7 +62,7 @@ All code MUST leverage static typing to catch errors at compile time.
 
 UI components MUST be self-contained with co-located styles and clear boundaries.
 
-- Each component resides in its own directory with associated CSS (`components/ArtistCard/`)
+- Each component resides in its own directory with associated CSS (`components/Artist/`)
 - Components MUST NOT directly call APIs; they receive data via props or context
 - Global state MUST use React Context (`context/UserContext.tsx`) with typed providers
 - Layout components (`layout/`) handle page structure; page components (`pages/`) handle routing

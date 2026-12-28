@@ -44,7 +44,7 @@ python manage.py run_scheduler --run-now  # Run scheduler + immediate task
   - `spotify/` - Direct Spotify API calls
   - `trackwatch/` - Backend API calls
 - **Routing**: Protected routes via `MainRoute.tsx`, OAuth callback via `CallbackRoute.tsx`
-- **Components**: Co-located with styles in their own directories (e.g., `components/ArtistCard/`)
+- **Components**: Co-located with styles in their own directories (e.g., `components/Artist/`)
 
 ### Backend (`/backend`)
 - **Django 5 + Django REST Framework**

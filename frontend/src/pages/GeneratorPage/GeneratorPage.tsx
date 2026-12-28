@@ -3,7 +3,6 @@ import SearchBar, { SearchBarHandle } from '../../layout/SearchBar/SearchBar';
 import type SpotifyArtistResponse from '../../types/spotify/SpotifyArtistResponse';
 import './GeneratorPage.css';
 import blank from '../../assets/png/blank.png';
-import { useUser } from '../../context/useUser';
 import { generatePlaylist, GeneratePlaylistResponse } from '../../services/trackwatch/playlistGeneration';
 import Spinner from '../../components/Spinner/Spinner';
 import Modal from '../../components/Modal/Modal';
@@ -26,7 +25,6 @@ const GeneratorPage = () => {
 
   // Reference to the SearchBar component
   const searchBarRef = useRef<SearchBarHandle>(null);
-  const { userData } = useUser();
 
   const handleClearArtist = () => {
     setSelectedArtist(null);
@@ -44,15 +42,7 @@ const GeneratorPage = () => {
   };
 
   const handleGeneratePlaylist = async () => {
-    if (!selectedArtist || !userData) {
-      setModalData({
-        title: 'Error',
-        content: 'Missing required information to generate playlist',
-        type: 'error'
-      });
-      setShowModal(true);
-      return;
-    }
+    if (!selectedArtist) return;
 
     setIsGenerating(true);
 
@@ -79,7 +69,7 @@ const GeneratorPage = () => {
                 alt={selectedArtist.name}
                 className="generator-page__modal-image"
               />
-              <span className="generator-page__modal-spotify-badge">
+              <span className="generator-page__spotify-badge">
                 <img src={spotifyLogo} alt="Spotify" />
               </span>
             </a>
@@ -152,11 +142,11 @@ const GeneratorPage = () => {
 
       {/* Loading overlay during playlist generation */}
       {isGenerating && (
-        <div className="generator-page__loading-overlay">
-          <div className="generator-page__loading-message">
+        <div className="loading-overlay">
+          <div className="loading-overlay__message">
             Generating playlist...
           </div>
-          <div className="generator-page__loading-submessage">
+          <div className="loading-overlay__submessage">
             This may take a while as we process all the artist's tracks...
           </div>
           <Spinner />
@@ -176,7 +166,7 @@ const GeneratorPage = () => {
                 src={selectedArtist.images[0]?.url}
                 alt={selectedArtist.name}
               />
-              <span className="generator-page__artist-spotify-badge">
+              <span className="generator-page__spotify-badge">
                 <img src={spotifyLogo} alt="Spotify" />
               </span>
             </a>

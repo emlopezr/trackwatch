@@ -6,8 +6,4 @@
     color: var(--white);
     text-transform: capitalize;
     border-radius: 0.7rem;
-    -webkit-border-radius: 0.7rem;
-    -moz-border-radius: 0.7rem;
-    -ms-border-radius: 0.7rem;
-    -o-border-radius: 0.7rem;
 }

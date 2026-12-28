@@ -16,7 +16,7 @@ export const getCsrfToken = (): string => {
   return csrfCookie?.split("=")[1] ?? "";
 };
 
-const getSpotifyLoginUrl = (): string => {
+export const getSpotifyLoginUrl = (): string => {
   const redirectUri = `${window.location.origin}/callback`;
   return apiUrl(`/auth/spotify/login?redirect_uri=${encodeURIComponent(redirectUri)}`);
 };

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from '../../routing/Router';
+import Footer from '../../layout/Footer/Footer';
 import trackWatchlogo from '../../assets/svg/logo.svg';
 import './InstallPage.css';
 
@@ -339,23 +340,7 @@ SPOTIFY_CLIENT_SECRET=your-client-secret
         </div>
       </main>
 
-      <footer className="install-footer">
-        <p className="install-footer__text">
-          Made with ♥ by <a className='install-footer__link' href="https://github.com/emlopezr">@emlopezr</a>
-        </p>
-        <div className="install-footer__legals_container">
-          <p className="install-footer__links">
-            <a className="install-footer__link" href="/eula" target="_blank" rel="noopener noreferrer">Terms of Use</a> · {" "}
-            <a className="install-footer__link" href="/privacy" target="_blank" rel="noopener noreferrer">Data Handling</a> · {" "}
-            <a className="install-footer__link" href="https://github.com/emlopezr/trackwatch" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </p>
-          <p className="install-footer__disclaimer">
-            <span className="install-footer__disclaimer-text">TrackWatch is not affiliated with Spotify</span>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

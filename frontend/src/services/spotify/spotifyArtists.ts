@@ -10,10 +10,6 @@ const fetchSingleArtist = async (
     artistId: string
 ): Promise<SpotifyArtistResponse | null> => {
     const response = await apiFetch(`/spotify/artists/${artistId}`);
-    if (response.status === 401) {
-        console.error("Invalid session");
-        return null;
-    }
     if (!response.ok) return null;
     return response.json();
 };
@@ -43,10 +39,6 @@ export const batchGetArtists = async (
     try {
         const allArtistIds = artists.map((artist) => artist.id);
         const idsToFetch = allArtistIds.filter((id) => !artistCache[id]);
-
-        if (idsToFetch.length === 0) {
-            return allArtistIds.map((id) => artistCache[id]).filter(Boolean);
-        }
 
         const tasks = idsToFetch.map((id) => async () => {
             const artist = await fetchSingleArtist(id);

@@ -1,5 +1,4 @@
 import TrackWatchUser from "../types/trackwatch/TrackWatchUser";
-import TrackWatchArtist from "../types/trackwatch/TrackWatchArtist";
 
 const toCamelCase = (str: string): string => {
     return str.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
@@ -29,6 +28,3 @@ export const mapTrackWatchUser = (data: unknown): TrackWatchUser => {
     return mapObjectToCamelCase<TrackWatchUser>(data);
 };
 
-export const mapTrackWatchArtist = (data: unknown): TrackWatchArtist => {
-    return mapObjectToCamelCase<TrackWatchArtist>(data);
-};

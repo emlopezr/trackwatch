@@ -280,11 +280,11 @@ const GhostTracksPage = () => {
 
           {/* Loading overlay during scan */}
           {isScanning && (
-            <div className="ghost-tracks-page__loading-overlay">
-              <div className="ghost-tracks-page__loading-message">
+            <div className="loading-overlay">
+              <div className="loading-overlay__message">
                 Scanning playlists...
               </div>
-              <div className="ghost-tracks-page__loading-submessage">
+              <div className="loading-overlay__submessage">
                 This may take a while for large playlists...
               </div>
               <Spinner />
@@ -360,8 +360,8 @@ const GhostTracksPage = () => {
 
           {/* Loading overlay during removal */}
           {isRemoving && (
-            <div className="ghost-tracks-page__loading-overlay">
-              <div className="ghost-tracks-page__loading-message">
+            <div className="loading-overlay">
+              <div className="loading-overlay__message">
                 Removing selected tracks...
               </div>
               <Spinner />

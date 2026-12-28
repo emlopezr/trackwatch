@@ -92,12 +92,3 @@
 .profile__menu-link:hover {
   color: color-mix(in srgb, var(--primary) 75%, white);
 }
-
-@keyframes fadeIn {
-  from {
-      opacity: 0;
-  }
-  to {
-      opacity: 1;
-  }
-}

@@ -24,17 +24,11 @@ const CallbackRoute = () => {
         return;
       }
 
-      try {
-        const userData = await exchangeSpotifyCode(code, state);
-        if (userData) {
-          setUserData(userData);
-        }
-        navigate('/');
-
-      } catch {
-        console.error('Error exchanging Spotify code');
-        navigate('/');
+      const userData = await exchangeSpotifyCode(code, state);
+      if (userData) {
+        setUserData(userData);
       }
+      navigate('/');
     };
 
     fetchData();

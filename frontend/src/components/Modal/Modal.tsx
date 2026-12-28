@@ -71,10 +71,7 @@ const Modal = ({
     if (onPrimaryAction) {
       setLoading(true);
       try {
-        const result = onPrimaryAction();
-        if (result instanceof Promise) {
-          await result;
-        }
+        await onPrimaryAction();
       } catch (error) {
         console.error('Modal primary action error', error);
         setLoading(false);

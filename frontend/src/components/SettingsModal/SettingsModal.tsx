@@ -36,7 +36,6 @@ const SettingsModal = ({ isOpen, onClose, currentValue, onSave }: SettingsModalP
       primaryButtonText="Save"
       secondaryButtonText="Cancel"
       onPrimaryAction={() => onSave(enabled)}
-      onSecondaryAction={onClose}
       secondaryButtonModificator="modal__button--cancel"
       primaryButtonModificator="modal__button--save"
     />

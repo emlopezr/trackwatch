@@ -216,118 +216,25 @@ body {
   width: 100%;
 }
 
+/* First row: 3 cards. Second row: 2 centered cards */
 .features__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.5rem;
   width: 100%;
   justify-content: center;
 }
 
-/* First row: 3 cards, Second row: 2 cards centered */
-.features__grid > :nth-child(4),
+.features__grid > * {
+  grid-column: span 2;
+}
+
+.features__grid > :nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
 .features__grid > :nth-child(5) {
-  grid-column: span 1;
-}
-
-/* Center the last two cards */
-@supports (grid-template-columns: subgrid) {
-  .features__grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-  }
-  
-  .features__grid > :nth-child(1),
-  .features__grid > :nth-child(2),
-  .features__grid > :nth-child(3) {
-    grid-column: span 2;
-  }
-  
-  .features__grid > :nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-  
-  .features__grid > :nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-}
-
-/* Fallback for browsers without subgrid support */
-@supports not (grid-template-columns: subgrid) {
-  .features__grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-  
-  .features__grid > * {
-    flex: 0 0 calc(33.333% - 1rem);
-    max-width: calc(33.333% - 1rem);
-  }
-  
-  .features__grid > :nth-child(4),
-  .features__grid > :nth-child(5) {
-    flex: 0 0 calc(33.333% - 1rem);
-    max-width: calc(33.333% - 1rem);
-  }
-}
-
-.landing-footer {
-  position: relative;
-  width: 100%;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: var(--card);
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.landing-footer__text {
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.landing-footer__legals_container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0rem;
-}
-
-.landing-footer__links {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.landing-footer__link {
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.landing-footer__link--github {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.landing-footer__github-icon {
-  width: 1rem;
-  height: 1rem;
-  vertical-align: middle;
-}
-
-.landing-footer__disclaimer {
-  color: color-mix(in srgb, var(--white) 50%, transparent);
-  font-style: italic;
-  font-size: 0.9rem;
-  margin: 0 0 0.5rem 0;
+  grid-column: 4 / span 2;
 }
 
 @media (max-width: 992px) {
@@ -443,11 +350,6 @@ body {
 
   .hero__description {
     padding: 0.5rem 2rem;
-  }
-
-  .landing-footer__links {
-    flex-wrap: wrap;
-    justify-content: center;
   }
 }
 

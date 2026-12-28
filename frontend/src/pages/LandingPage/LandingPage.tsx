@@ -1,8 +1,9 @@
 import { Link } from '../../routing/Router';
-import { getSpotifyAuthUrl } from '../../services/spotify/spotifyAuth';
+import { getSpotifyLoginUrl } from '../../services/api';
 import { HIDE_PUBLIC_LOGIN } from '../../common/constants';
 import FeatureCard from '../../layout/FeatureCard/FeatureCard';
 import HeroExample from '../../layout/HeroExample/HeroExample';
+import Footer from '../../layout/Footer/Footer';
 import trackWatchlogo from '../../assets/svg/logo.svg';
 import spotifyLogo from '../../assets/svg/spotify.svg';
 import shieldIcon from '../../assets/svg/shield.svg';
@@ -27,7 +28,7 @@ const LandingPage = () => {
           </div>
         </a>
         {!HIDE_PUBLIC_LOGIN && (
-          <a href={getSpotifyAuthUrl()} className="login-button-small">
+          <a href={getSpotifyLoginUrl()} className="login-button-small">
             <img src={spotifyLogo} alt="Spotify Logo" className="login-button-small__logo" />
             Sign In
           </a>
@@ -45,7 +46,7 @@ const LandingPage = () => {
             </p>
             <div className="hero__buttons">
               {!HIDE_PUBLIC_LOGIN && (
-                <a href={getSpotifyAuthUrl()} className="login-button">
+                <a href={getSpotifyLoginUrl()} className="login-button">
                   <img src={spotifyLogo} alt="Spotify Logo" className="login-button__logo" />
                   Login with Spotify
                 </a>
@@ -92,23 +93,7 @@ const LandingPage = () => {
         </section>
       </main>
 
-      <footer className="landing-footer">
-        <p className="landing-footer__text">
-          Made with ♥ by <a className='landing-footer__link' href="https://github.com/emlopezr">@emlopezr</a>
-        </p>
-        <div className="landing-footer__legals_container">
-          <p className="landing-footer__links">
-            <a className="landing-footer__link" href="/eula" target="_blank" rel="noopener noreferrer">Terms of Use</a> · {" "}
-            <a className="landing-footer__link" href="/privacy" target="_blank" rel="noopener noreferrer">Data Handling</a> · {" "}
-            <a className="landing-footer__link" href="https://github.com/emlopezr/trackwatch" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </p>
-          <p className="landing-footer__disclaimer">
-            <span className="landing-footer__disclaimer-text">TrackWatch is not affiliated with Spotify</span>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
