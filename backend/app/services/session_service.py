@@ -7,16 +7,8 @@ from app.models import User
 from app.services.user_service import get_valid_access_token
 
 
-def get_public_origin(request):
-  return settings.FRONTEND_BASE_URL
-
-
 def get_spotify_redirect_uri(request):
-  return f"{get_public_origin(request)}/callback"
-
-
-def get_allowed_redirect_origins(request):
-  return set(getattr(settings, "CORS_ALLOWED_ORIGINS", []))
+  return f"{settings.FRONTEND_BASE_URL}/callback"
 
 
 def validate_spotify_redirect_uri(request, redirect_uri):
@@ -31,7 +23,7 @@ def validate_spotify_redirect_uri(request, redirect_uri):
     or parsed.params
     or parsed.query
     or parsed.fragment
-    or origin not in get_allowed_redirect_origins(request)
+    or origin not in settings.CORS_ALLOWED_ORIGINS
   ):
     raise BadRequestException(
       ErrorCode.INVALID_REQUEST_BODY,

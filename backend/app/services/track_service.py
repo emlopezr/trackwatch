@@ -29,9 +29,7 @@ def filter_track(
   artist,
   tracks_to_add,
   days_limit: int = System.FILTER_DAYS_LIMIT,
-  should_check_correct_artist: bool = True,
   should_check_track_in_time_range: bool = True,
-  should_check_compilation_album: bool = True,
   should_check_song_blocked_by_user_settings: bool = True,
   should_check_track_recently_added: bool = False
 ):
@@ -39,9 +37,9 @@ def filter_track(
   today = datetime.datetime.now(tz)
   start_date = today - datetime.timedelta(days=days_limit)
 
-  is_correct_artist_result = (not should_check_correct_artist) or is_correct_artist(track, artist)
+  is_correct_artist_result = is_correct_artist(track, artist)
   is_track_in_time_range_result = (not should_check_track_in_time_range) or is_track_in_time_range(track, start_date, today)
-  is_compilation_album_result = should_check_compilation_album and is_compilation_album(track)
+  is_compilation_album_result = is_compilation_album(track)
   is_song_blocked_result = should_check_song_blocked_by_user_settings and is_song_blocked_by_user_settings(track, user)
   is_track_recently_added_result = should_check_track_recently_added and is_track_recently_added(user, track)
 
@@ -156,12 +154,6 @@ def select_track(track, tracks_to_add):
       tracks_to_add.remove(non_selected_track)
 
     return selected_track
-
-def find_equal_track_in_list(track, tracks) -> bool:
-  return next((t for t in tracks if t.is_equal_strict(track)), None)
-
-def is_same_track_in_list(track, tracks) -> bool:
-  return any(t.is_equal_strict(track) for t in tracks)
 
 def is_track_recently_added(user, track) -> bool:
   recently_added = user.recently_added_tracks.all()

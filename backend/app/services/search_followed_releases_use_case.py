@@ -15,9 +15,6 @@ def update_new_releases_for_all_users(days_limit: int = System.FILTER_DAYS_LIMIT
 
   print(f"Running new releases update for {total_users} users")
   for user in users:
-    if hasattr(user, "updates_enabled") and not user.updates_enabled:
-      continue
-
     try:
       update_user_new_releases(user, days_limit)
     except Exception as e:
@@ -47,7 +44,7 @@ def update_new_releases_for_all_users(days_limit: int = System.FILTER_DAYS_LIMIT
 
 def update_user_new_releases(user, days_limit: int = System.FILTER_DAYS_LIMIT):
   send_spotify_reauth_reminder_if_needed(user)
-  active_user = get_user_with_valid_token(user)
+  active_user = get_valid_access_token(user)
   access_token = getattr(active_user, "current_access_token", None)
 
   new_release_tracks = find_new_releases_for_user(active_user, access_token, days_limit)
@@ -56,11 +53,8 @@ def update_user_new_releases(user, days_limit: int = System.FILTER_DAYS_LIMIT):
   added_tracks = update_new_releases_playlist(active_user, filtered_tracks)
   update_user_recently_added_tracks(active_user, added_tracks)
 
-  active_user.save_user()
+  active_user.save()
   send_added_tracks_email(user, added_tracks)
-
-def get_user_with_valid_token(user):
-  return get_valid_access_token(user)
 
 def send_spotify_reauth_reminder_if_needed(user):
   if not user.current_refresh_token or not user.spotify_authorized_at:

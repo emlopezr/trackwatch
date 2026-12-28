@@ -17,9 +17,6 @@ class InternalServerErrorException(CustomException): pass
 class ErrorCode:
   UNHANDLED_EXCEPTION = ("UNHANDLED_EXCEPTION", "Unhandled exception")
   USER_NOT_FOUND = ("USER_NOT_FOUND", "User not found")
-  USER_ALREADY_EXISTS = ("USER_ALREADY_EXISTS", "User already exists")
-  USER_ALREADY_FOLLOWS_THIS_ARTIST = ("USER_ALREADY_FOLLOWS_THIS_ARTIST", "User already follows this artist")
-  USER_DOES_NOT_FOLLOW_THIS_ARTIST = ("USER_DOES_NOT_FOLLOW_THIS_ARTIST", "User does not follow this artist")
   USER_INVALID_CREDENTIALS = ("USER_INVALID_CREDENTIALS", "Invalid user credentials")
   INVALID_REQUEST_BODY = ("INVALID_REQUEST_BODY", "Invalid request body")
   SPOTIFY_INVALID_ACCESS_TOKEN = ("SPOTIFY_INVALID_ACCESS_TOKEN", "Invalid Spotify access token")

@@ -1,11 +1,7 @@
 from decouple import config
 
 class Headers:
-  AUTHORIZATION = "Authorization"
-  CONTENT_TYPE = "Content-Type"
   ADMIN_KEY = "X-Admin-Key"
-  SPOTIFY_ACCESS_TOKEN = "X-Spotify-Access-Token"
-  SPOTIFY_REFRESH_TOKEN = "X-Spotify-Refresh-Token"
 
 class Endpoints:
   PING = "ping"
@@ -39,7 +35,6 @@ class AppInfo:
 
 class Domains:
   PRODUCTION_DOMAIN = "https://trackwatch.emlopezr.com"
-  DEVELOPMENT_DOMAIN = "http://localhost:5173"
 
 class Spotify:
   AUTH_BASE_URL = "https://accounts.spotify.com"
@@ -57,10 +52,6 @@ class Spotify:
     "user-follow-read",
     "user-follow-modify",
   ]
-
-class Database:
-  USER_TABLE = "users"
-  USER_RECENTLY_ADDED_TRACKS_TABLE = "users_recently_added_tracks"
 
 class System:
   SERVER_TIMEZONE = "America/Bogota"
@@ -87,5 +78,4 @@ class Colors:
 
 class Assets:
   BASE_PATH = f"https://raw.githubusercontent.com/{AppInfo.DEVELOPER}/{AppInfo.APP_NAME}/refs/heads/develop/assets/"
-  DEFAULT_PLAYLIST_COVER_URL = f"{BASE_PATH}default_playlist_cover.png"
   DEFAULT_TRACK_IMAGE_URL = f"{BASE_PATH}track_placeholder.png"

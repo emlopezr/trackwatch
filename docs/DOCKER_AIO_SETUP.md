@@ -91,7 +91,6 @@ docker run -d \
   -e SPOTIFY_CLIENT_SECRET=your-spotify-client-secret \
   -e SECRET_KEY=your-secret-key \
   -e RESEND_API_KEY=re_your-resend-api-key \
-  -e ADMIN_EMAIL=you@yourdomain.com \
   -e EMAIL_DOMAIN=yourdomain.com \
   -e SCHEDULER_HOURS=8,16,22 \
   -v trackwatch_data:/var/lib/postgresql/data \
@@ -130,7 +129,6 @@ services:
       SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:?Spotify Client Secret required}
       # Optional (uncomment to enable)
       # RESEND_API_KEY: ${RESEND_API_KEY:-}
-      # ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       # EMAIL_DOMAIN: ${EMAIL_DOMAIN:-}
       # SCHEDULER_HOURS: ${SCHEDULER_HOURS:-7,14,21}
     volumes:
@@ -153,7 +151,6 @@ SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
 # Optional
 # PORT=8080
 # RESEND_API_KEY=re_your-resend-api-key
-# ADMIN_EMAIL=you@yourdomain.com
 # EMAIL_DOMAIN=yourdomain.com
 # SCHEDULER_HOURS=8,16,22
 ```
@@ -280,7 +277,6 @@ docker exec -i trackwatch psql -U trackwatch trackwatch < backup.sql
 | `ALLOWED_HOSTS` | `*` | Comma-separated allowed hosts |
 | `VITE_HIDE_PUBLIC_LOGIN` | `false` | Hide the public login button |
 | `RESEND_API_KEY` | *(empty)* | [Resend](https://resend.com) API key for email notifications |
-| `ADMIN_EMAIL` | *(empty)* | Admin email for notifications |
 | `EMAIL_DOMAIN` | `emlopezr.com` | Domain for the "from" email address (must be verified in your Resend account) |
 | `SCHEDULER_HOURS` | `7,14,21` | Hours to check for new releases (24h, comma-separated) |
 | `SCHEDULER_MINUTE` | `0` | Minute of the hour to run checks |
