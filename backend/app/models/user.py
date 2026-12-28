@@ -34,10 +34,6 @@ class User(AbstractBaseUser, PermissionsMixin):
 
   class Meta: db_table = "users"
 
-  def save_user(self):
-    self.save()
-    return self
-
   def validate_token(self, access_token):
     if self.current_access_token != access_token and self.last_access_token != access_token:
       raise UnauthorizedException(ErrorCode.USER_INVALID_CREDENTIALS)

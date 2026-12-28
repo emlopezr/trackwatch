@@ -1,11 +1,10 @@
 from app.models import User
-from app.exceptions import BadRequestException, NotFoundException, ErrorCode, SpotifyReauthorizationRequiredException
+from app.exceptions import NotFoundException, ErrorCode, SpotifyReauthorizationRequiredException
 from app.clients.spotify.spotify_user_api_client import get_spotify_user
 from app.clients.spotify.spotify_auth_api_client import refresh_access_token_with_retries
 from app.clients.spotify import get_followed_artists
-from .playlist_service import create_playlist_for_user, update_playlist_cover
+from .playlist_service import create_playlist_for_user
 from .email_service import send_welcome_email
-from app.constants import Assets
 from django.utils import timezone
 
 def get_all_users():
@@ -15,33 +14,6 @@ def get_all_users():
 
 def placeholder_email(user_id: str):
   return f"{user_id}@trackwatch.placeholder"
-
-def register_user(access_token: str, refresh_token: str):
-  spotify_user = get_spotify_user(access_token)
-
-  if User.objects.filter(id=spotify_user['id']).exists():
-    raise BadRequestException(ErrorCode.USER_ALREADY_EXISTS)
-
-  user = User(
-    id=spotify_user['id'],
-    email=spotify_user['email'] or placeholder_email(spotify_user['id']),
-    name=spotify_user.get('display_name') or spotify_user.get('name', ''),
-    image_url=spotify_user.get('image_url', ''),
-    current_access_token=access_token,
-    current_refresh_token=refresh_token,
-    spotify_authorized_at=timezone.now()
-  )
-
-  user.save()
-
-  playlist_id = create_playlist_for_user(user)
-  # update_playlist_cover(user, playlist_id, Assets.DEFAULT_PLAYLIST_COVER_URL)
-
-  user.playlist_id = playlist_id
-  user.save()
-
-  send_welcome_email(user)
-  return user_response_dict(user, access_token)
 
 def authenticate_spotify_user(access_token: str, refresh_token: str):
   spotify_user = get_spotify_user(access_token)
@@ -54,7 +26,7 @@ def authenticate_spotify_user(access_token: str, refresh_token: str):
     user = User(
       id=spotify_user['id'],
       email=spotify_user['email'] or placeholder_email(spotify_user['id']),
-      name=spotify_user.get('display_name') or spotify_user.get('name', ''),
+      name=spotify_user.get('name', ''),
       image_url=spotify_user.get('image_url', ''),
       current_access_token=access_token,
       current_refresh_token=refresh_token,
@@ -104,8 +76,8 @@ def user_settings_to_dict(settings):
 
 def artist_to_dict(artist):
   return {
-    "id": artist.artist_id if hasattr(artist, 'artist_id') else artist.id,
-    "name": artist.artist_name if hasattr(artist, 'artist_name') else artist.name
+    "id": artist.id,
+    "name": artist.name
   }
 
 def user_response_dict(user, access_token: str = None):

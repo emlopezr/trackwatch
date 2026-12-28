@@ -70,7 +70,6 @@ SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
 
 # Optional: Email notifications
 RESEND_API_KEY=
-ADMIN_EMAIL=
 ```
 
 ## Frontend Setup

@@ -13,9 +13,5 @@ class UserRecentlyAddedTrack(models.Model):
     unique_together = ["user", "track_id"]
     ordering = ["-track_added_at"]
 
-  def is_equal_to_track(self, track_data):
-    if not isinstance(track_data, dict): return False
-    return self.track_id == track_data.get("id")
-
   def __str__(self):
     return f"{self.track_name} (added by {self.user.name})"

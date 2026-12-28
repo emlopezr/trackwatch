@@ -54,7 +54,6 @@ BACKEND_PROXY_PASS=http://backend:8000
 BACKEND_PROXY_HOST=backend
 
 RESEND_API_KEY=xxx
-ADMIN_EMAIL=lopezrodemmanuel@gmail.com
 EMAIL_DOMAIN=emlopezr.com
 
 SCHEDULER_HOURS=1,7,13,19

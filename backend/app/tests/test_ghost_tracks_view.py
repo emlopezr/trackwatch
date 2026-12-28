@@ -6,16 +6,6 @@ from django.test import Client, SimpleTestCase, override_settings
 from app.exceptions import ErrorCode, SpotifyReauthorizationRequiredException
 
 
-class FakeSession(dict):
-  def __init__(self):
-    super().__init__({"trackwatch_user_id": "spotify-user-id"})
-    self.flushed = False
-
-  def flush(self):
-    self.flushed = True
-    self.clear()
-
-
 class FakeUser:
   id = "spotify-user-id"
   is_authenticated = True

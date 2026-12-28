@@ -1,5 +1,5 @@
 import time
-from app.constants import Assets, Playlist, System
+from app.constants import Playlist, System
 from app.clients.spotify.spotify_playlist_api_client import create_playlist, add_tracks_to_playlist as spotify_add_tracks, get_playlist_tracks, filter_saved_tracks, update_playlist_cover as spotify_update_playlist_cover, check_playlist_exists_with_retries
 from app.utils.image_helper import encode_image_to_base64
 from app.models import User
@@ -25,7 +25,7 @@ def add_tracks_to_playlist(
     track_uris = filter_uris_not_in_playlist(user, playlist_id, track_uris)
 
   if filter_uris_by_saved_by_user:
-    track_uris = filter_uris_saved_by_user(user, track_uris)
+    track_uris = filter_saved_tracks(user, track_uris)
 
   # Chunk in batches of 100
   for i in range(0, len(track_uris), 100):
@@ -39,9 +39,8 @@ def check_and_create_playlist_if_needed(user: User):
 
   if not playlist_exists:
     playlist_id = create_playlist_for_user(user)
-    # spotify_update_playlist_cover(user, playlist_id, Assets.DEFAULT_PLAYLIST_COVER_URL)
     user.playlist_id = playlist_id
-    user.save_user()
+    user.save()
 
 def update_playlist_cover(user: User, playlist_id: str, cover_url: str):
   try:
@@ -58,9 +57,6 @@ def get_track_uris_from_tracks(tracks):
 def filter_uris_not_in_playlist(user: User, playlist_id: str, track_uris):
   tracks_in_playlist = get_playlist_tracks(user, playlist_id)
   return [uri for uri in track_uris if uri not in tracks_in_playlist]
-
-def filter_uris_saved_by_user(user: User, track_uris):
-  return filter_saved_tracks(user, track_uris)
 
 def filter_tracks_by_uris(tracks, uris):
   return [track for track in tracks if track.uri in uris]

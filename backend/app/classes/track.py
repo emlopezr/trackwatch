@@ -34,18 +34,6 @@ class Track:
     if not isinstance(other, Track): return False
     return (self.name == other.name and self._is_equal_artists(other))
 
-  def is_equal_strict(self, other):
-    if not isinstance(other, Track): return False
-    return (
-      self.name == other.name and
-      self.is_explicit == other.is_explicit and
-      self.album_type == other.album_type and
-      self.disc_number == other.disc_number and
-      self.album_order == other.album_order and
-      self.album_name == other.album_name and
-      self._is_equal_artists(other)
-    )
-
   def _is_equal_artists(self, other):
     sorted_artists = sorted(self.artists, key=lambda x: x.name)
     other_sorted_artists = sorted(other.artists, key=lambda x: x.name)
@@ -54,8 +42,7 @@ class Track:
     return all(a.is_equal_to(b) for a, b in zip(sorted_artists, other_sorted_artists))
 
   def is_equal_to_track(self, other):
-    if hasattr(other, 'track_id'): return self.id == other.track_id
-    return self.id == other.id and self.name == other.name
+    return self.id == other.track_id
 
   def to_persisted_track(self):
     return {
